@@ -89,12 +89,13 @@ Choose source folder, and you can multi-select the files within.  This imports t
 
 The E-MU operating system doesn't seem to save the loaded arp patterns across power cycles by just loading alone.  
 
+After prodatum import completes a banner will popup reminding you to complete extra steps.  Close the popup. 
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-commit.png)
 
-## WORKAROUND
-After prodatum import completes, you need to navigate to the ***MULTI*** menu, and scroll to ***EDIT USER PATTERN*** setting.  I don't think it matter which pattern you do this on.  Set cursor on the number of the arp pattern showing, and hit enter.  This will take you to the edit arp menu, and every arp you have loaded should be committed to the user area now.
+Navigate to the ***MULTI*** menu, and scroll to ***EDIT_USER_PATTERN*** setting.  I don't think it matters which pattern you do this on.  Set cursor on the ID of the arp pattern showing, and hit enter.  This will take you to the edit arp menu, and now every arp you have loaded should be committed to the user area now.  The same thing occurs with the ***COPY_ARP_PAT*** in the ***SAVE*** menu if you try to do it manually without prodatum. 
 
-## EXAMPLE
+## Work Around Example
 Using example above, this was my machine's state before importing:
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-1.png)
