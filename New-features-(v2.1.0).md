@@ -69,7 +69,7 @@ Note: in the picture above - I have not finished navigating to the **_presets** 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/preset-exported.png)
 
 # Preset Import
-Choose source folder, and you can multi-select the files within.  This imports to user flash - 4 banks of 128 presets each.
+Choose source folder, and you can multi-select the files within.  This imports to user flash (4 banks of 128 presets each).
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/preset-import.png)
 
@@ -81,7 +81,7 @@ Choose destination folder, and the ROM (or user flash), the arp bank *and* arp s
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-exported.png)
 
 # Arp Pattern Import
-Choose source folder, and you can multi-select the files within.  This imports to user arp bank - 1 bank of 100 patterns only.  There is a quirk with this step, please read on.
+Choose source folder, and you can multi-select the files within.  This imports to user arp bank (1 bank of 100 patterns only).  There is a quirk with this step, please read on.
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-import.png)
 
