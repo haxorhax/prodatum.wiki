@@ -1,51 +1,130 @@
 # Why were these changes made
-In the development to make custom E-MU SIMMs, prodatum will be the tool that will help get there.
+In the development to make custom E-MU SIMMs, prodatum will be the tool that will help get there.  
+
+With respect to the preset and sample rom portions of the custom SIMM, the sample rom creation is pretty straightforward and the preset rom is not.  The most *natural* thing to do is work inside the box, and then export sysex data where it could be converted into a writable SIMM file object.  This development was one of the major pieces that helps to realize a custom SIMM.
+
+## Testing Notes
+### Windows
+My main development.  Works for me :)
+### Linux
+I have started the user interface on a VM, you may have to download and build from source.  Hey it's linux!
+### MacOS
+Don't own one, and it builds on a VM.  Don't hate me if it doesn't work.  If someone wants to beta or fix, please reach out.  
+### E-MU Synths
+The Command Station and Proteus 2000 were tested throughout, but alas I do not own an Audity 2000.  There was a lot of existing functionality in the code to support it already.  I did have preset dumps available to check the Audity sysex was unscathed in the conversions.
 
 # Feature Overview
-There were limitations in the previous versions that only work for a single preset at a time. This was File->Export for a single preset export or dragging and dropping a sysex file which imports to the edit buffer.  In addtion to that, mixing and matching sysex dumps from the various hardware families could cause crashes.  I fixed all that.
+There were *limitations* in the previous versions that only work for a single preset at a time. This was ***File->Export*** for a single preset export or dragging and dropping a sysex file which would only import to the edit buffer (and then require a manual save).  In addition to that, mixing and matching sysex dumps from the various hardware families could cause crashes.  
 
-## What you can do now:
+This ***should*** all be fixed now.
+
+## Export / Import Capabilities:
 * Export one or many presets for any given rom or user banks
 * Import one or many presets into user banks (automatically handling the conversion between command station, proteus, and audity 2000)
 * Export one or many arp patterns for any given rom 
 * Import one or many arp patterns into user arp pattern storage
 * Export current user setup
 * Import a specified user setup
-<br>
-<br>
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/new-menu.png)
 <br>
-File menu has changed.  Export has been changed to "Export - Preset", because that is what it did.
+File menu has changed.  Export has been changed to "Preset - Export", because that is what it did.
 <br>
 <br>
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/folder-structure.png)
-<br>
+
 If you make a prodatum-config folder where you run the executable, you will get a portable config.  The other folders are up to the user.
-<br>
-<br>
+
+
+## Sysex File Comparison:
+The following pictures illustrate the sysex differences between the E-MU synths.  Before 2.1.0, you would not be able to share with someone that has a different device than you.  The sysex wrangling is handled under the hood, and now you can mix and match freely.  
+
+NOTE:  When converting from a smaller file to a larger one, default values are inserted to make the transition work.  Vice versa, if a Command Station patch uses the additional "M N O P" controllers, those controller values will be removed when importing to an Audity or Proteus.
+
+![](https://github.com/haxorhax/prodatum/blob/master/resources/a2k-size.png)
+
+Audity 2000 is 2 bytes smaller than Proteus 2000, and 10 bytes smaller than Command Station
+
+
+![](https://github.com/haxorhax/prodatum/blob/master/resources/p2k-size.png)
+
+Proeteus 2000 is 2 bytes larger than Proteus 2000, and 8 bytes smaller than Command Station
+
+
+![](https://github.com/haxorhax/prodatum/blob/master/resources/cs-size.png)
+
+Command Station is 10 bytes larger than Audity 2000, and 8 bytes larger than Proteus 2000
+
+
 
 # Preset Export
+Choose destination folder, and the ROM (or user flash), the preset bank *and* preset start and stop range.  
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/preset-export.png)
-![](https://github.com/haxorhax/prodatum/blob/master/resources/presets-busy.png)
-![](https://github.com/haxorhax/prodatum/blob/master/resources/presets-exported.png)
+![](https://github.com/haxorhax/prodatum/blob/master/resources/preset-busy.png)
+
+Note: in the picture above - I have not finished navigating to the **_presets** folder yet.  Put the presets wherever you want!
+
+![](https://github.com/haxorhax/prodatum/blob/master/resources/preset-exported.png)
 
 # Preset Import
+Choose source folder, and you can multi-select the files within.  This imports to user flash - 4 banks of 128 presets each.
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/preset-import.png)
 
 # Arp Pattern Export
+Choose destination folder, and the ROM (or user flash), the arp bank *and* arp start and stop range.
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-export.png)
+![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-busy.png)
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-exported.png)
 
 # Arp Pattern Import
+Choose source folder, and you can multi-select the files within.  This imports to user arp bank - 1 bank of 100 patterns only.  There is a quirk with this step, please read on.
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-import.png)
+
+## *** IMPORTANT ***
+
+The E-MU operating system doesn't seem to save the loaded arp patterns across power cycles by just loading alone.  
+
+![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-commit.png)
+
+## WORKAROUND
+After prodatum import completes, you need to navigate to the ***MULTI*** menu, and scroll to ***EDIT USER PATTERN*** setting.  I don't think it matter which pattern you do this on.  Set cursor on the number of the arp pattern showing, and hit enter.  This will take you to the edit arp menu, and every arp you have loaded should be committed to the user area now.
+
+## EXAMPLE
+Using example above, this was my machine's state before importing:
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-1.png)
+
+After import, my machine's state:
+
+![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-4.png)
+
+If the machine was power cycled, this update would be gone.  
+
+Hit MULTI button, and scroll to EDIT USER PATTERN:
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-2.png)
+
+Goes to the edit arp menu:
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-3.png)
+
+After power cycle - voila:
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-4.png)
 
 # Setup Export
+Choose destination folder and the current setup will be downloaded.
+
+![](https://github.com/haxorhax/prodatum/blob/master/resources/setup-export.png)
+![](https://github.com/haxorhax/prodatum/blob/master/resources/setup-exported.png)
 
 # Setup Import
+Choose source folder, the chosen setup will be uploaded to the setup specified.  Can store up to 63 user setups (+1 factory that cannot be modified).
+
+![](https://github.com/haxorhax/prodatum/blob/master/resources/setup-export.png)
 
