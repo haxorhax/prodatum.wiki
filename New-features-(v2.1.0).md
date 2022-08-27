@@ -106,7 +106,7 @@ After import, my machine's state:
 
 If the machine was power cycled, this update would be gone.  
 
-Hit MULTI button, and scroll to EDIT USER PATTERN:
+Hit MULTI button, and scroll to EDIT USER PATTERN.  Place cursor on arp pattern ID:
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-2.png)
 
