@@ -100,21 +100,21 @@ Using example above, this was my machine's state before importing:
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-1.png)
 
-After import, my machine's state:
+After import, my machine's state.
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-4.png)
 
-If the machine was power cycled, this update would be gone.  
+If the machine was power cycled, this update would be gone and back to LILY.  
 
-Hit MULTI button, and scroll to EDIT USER PATTERN.  Place cursor on arp pattern ID:
+Hit MULTI button, and scroll to EDIT USER PATTERN.  Place cursor on arp pattern ID and press enter.
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-2.png)
 
-Goes to the edit arp menu:
+The edit arp menu is showed and the presets should be saved at this point.
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-3.png)
 
-After power cycle - voila:
+Can double check after a power cycle.  Voila!
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-4.png)
 
