@@ -110,7 +110,7 @@ Hit MULTI button, and scroll to EDIT USER PATTERN.  Place cursor on arp pattern 
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-2.png)
 
-The edit arp menu is showed and the presets should be saved at this point.
+The edit arp menu is showed and all the arp patterns should be stored at this point.  Only need to do this step once per arp import.
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-3.png)
 
