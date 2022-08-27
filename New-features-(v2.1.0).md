@@ -104,7 +104,7 @@ After import, my machine's state.
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-4.png)
 
-If the machine was power cycled, this update would be gone and back to LILY.  
+The arps can be used at this point, however if you power cycle - nothing is stored and we would be back to the first image (LILY).  
 
 Hit MULTI button, and scroll to EDIT USER PATTERN.  Place cursor on arp pattern ID and press enter.
 
