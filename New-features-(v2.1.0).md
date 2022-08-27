@@ -96,23 +96,29 @@ After prodatum import completes a banner will popup reminding you to complete ex
 Navigate to the ***MULTI*** menu, and scroll to ***EDIT_USER_PATTERN*** setting.  I don't think it matters which pattern you do this on.  Set cursor on the ID of the arp pattern showing, and hit enter.  This will take you to the edit arp menu, and now every arp you have loaded should be committed to the user area now.  The same thing occurs with the ***COPY_ARP_PAT*** in the ***SAVE*** menu if you try to do it manually without prodatum. 
 
 ## Work Around Example
+
 Using example above, this was my machine's state before importing:
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-1.png)
 
 
 After import, my machine's state.  The arps can be used at this point, however if you power cycle - nothing is stored and we would be back to the first image (LILY).
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-4.png)
 
 
 Hit MULTI button, and scroll to EDIT USER PATTERN.  Place cursor on arp pattern ID and press enter.
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-2.png)
 
 
 The edit arp menu is showed and all the arp patterns should be stored at this point.  Only need to do this step once per arp import.
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-3.png)
 
 
 Can double check after a power cycle.  Voila!
+
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-4.png)
 
 
