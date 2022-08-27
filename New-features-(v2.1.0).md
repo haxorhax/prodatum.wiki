@@ -100,11 +100,9 @@ Using example above, this was my machine's state before importing:
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-1.png)
 
-After import, my machine's state.
+After import, my machine's state.  The arps can be used at this point, however if you power cycle - nothing is stored and we would be back to the first image (LILY).
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/arp-save-4.png)
-
-The arps can be used at this point, however if you power cycle - nothing is stored and we would be back to the first image (LILY).  
 
 Hit MULTI button, and scroll to EDIT USER PATTERN.  Place cursor on arp pattern ID and press enter.
 
