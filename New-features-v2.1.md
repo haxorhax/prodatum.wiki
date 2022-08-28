@@ -63,9 +63,6 @@ Choose destination folder, and the ROM (or user flash), the preset bank *and* pr
 
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/preset-export.png)
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/preset-busy.png)
-
-Note: in the picture above - I have not finished navigating to the **_presets** folder yet.  Put the presets wherever you want!
-
 ![](https://github.com/haxorhax/prodatum/blob/master/resources/preset-exported.png)
 
 # Preset Import
