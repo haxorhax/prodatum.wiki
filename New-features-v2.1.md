@@ -5,11 +5,12 @@ With respect to the preset and sample rom portions of the custom SIMM, the sampl
 
 ## Testing Notes
 ### Windows
-My main development.  Works for me :)
+My main development.  Works for me :)  If you run into problems, please share.
 ### Linux
-I have started the user interface on a VM, you may have to download and build from source.  Hey it's linux!
+I have started the user interface on a VM and if the exe doesn't work, you may have to download and build from source.  Hey it's linux!  If this is your preferred platform, the build instructions will get you there.  Might be missing some dependencies which should be easy enough to sort out.
 ### MacOS
 Don't own one, and it builds on a VM.  Don't hate me if it doesn't work.  If someone wants to beta or fix, please reach out.  
+NOTE: Apple M1/M2 chips are not supported by Github currently, with no ETA.  The builds in this release are specific to Intel Macs only.    
 ### E-MU Synths
 The Command Station and Proteus 2000 were tested throughout, but alas I do not own an Audity 2000.  There was a lot of existing functionality in the code to support it already.  I did have preset dumps available to check the Audity sysex was unscathed in the conversions.
 
