@@ -10,9 +10,13 @@ My main development, and works for me.  If you run into problems, please share.
 I have started the user interface on a VM and if the exe doesn't work, you may have to download and build from source.  Hey it's linux!  If this is your preferred platform, the build instructions will get you there.  Might be missing some dependencies which should be easy enough to sort out.
 ### MacOS
 Update 12/30/22:  I was able to verify the github agent build works on Big Sur 11.x and Monterey 12.x OS - with a couple tweaks:
-* The prodatum-macos-x64 binary needs the .app extension added and then moved to the Applications folder.  Clicking will give you an error.
-* The security features prevent the app from running (unknown company, etc.), so you will need to give the executable permission to run:
-* `sudo chmod -R 755 /Applications/prodatum-macos-x64.app`
+* The prodatum-macos-x64 executable needs the .app extension added 
+* Moved the executable to the Applications folder
+
+If clicking gives you an error after that:
+* The security features may prevent the app from running (unknown company, etc.), so you will need to give the executable permission to run.
+* Run the following line from a terminal:
+`sudo chmod -R 755 /Applications/prodatum-macos-x64.app`
 * Then System Preferences -> Security & Privacy -> General tab look for a Allow button specific for an unknown application (s/b prodatum-macos-x64.app).  
 
 NOTE: Apple M1/M2 chips are not supported by Github currently, with no ETA.  The builds in this release are specific to Intel Macs only.    
