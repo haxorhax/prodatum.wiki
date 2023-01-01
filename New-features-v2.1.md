@@ -9,7 +9,7 @@ My main development, and works for me.  If you run into problems, please share.
 ### Linux
 I have started the user interface on a VM and if the exe doesn't work, you may have to download and build from source.  Hey it's linux!  If this is your preferred platform, the build instructions will get you there.  Might be missing some dependencies which should be easy enough to sort out.
 ### MacOS
-Update 12/30/22:  I was able to verify the github agent build works on Big Sur 11.x and Monterey 12.x OS - with two small tweaks:
+Update 12/30/22:  I was able to verify the github agent build works on Big Sur 11.x and Monterey 12.x OS - with a couple tweaks:
 * The prodatum-macos-x64 binary needs the .app extension added and then moved to the Applications folder.  Clicking will give you an error.
 * The security features prevent the app from running (unknown company, etc.), so you will need to give the executable permission to run:
 * `sudo chmod -R 755 /Applications/prodatum-macos-x64.app`
